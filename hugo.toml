@@ -1,0 +1,46 @@
+baseURL = "https://example.com"
+title = "Dry Bulk & Freight Insights"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[module]
+  [[module.imports]]
+    path = "https://github.com"
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    weight = 1
+    title = "Dry Bulk & Freight Digest"
+    [languages.en.params]
+      description = "Dry bulk market analytics, freight rates, and chartering insights"
+    [[languages.en.menu.main]]
+      name = "Market Rates"
+      url = "/rates/"
+      weight = 1
+    [[languages.en.menu.main]]
+      name = "Chartering"
+      url = "/chartering/"
+      weight = 2
+
+  [languages.ru]
+    languageName = "Русский"
+    weight = 2
+    title = "Фрахт и Сухогрузы: Аналитика"
+    [languages.ru.params]
+      description = "Аналитика рынка сухогрузов, ставки фрахта и практика чартеринга"
+    [[languages.ru.menu.main]]
+      name = "Ставки"
+      url = "/ru/rates/"
+      weight = 1
+    [[languages.ru.menu.main]]
+      name = "Фрахтование"
+      url = "/ru/chartering/"
+      weight = 2
+
+[params]
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  defaultTheme = "auto"
