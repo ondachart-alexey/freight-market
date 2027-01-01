@@ -1,4 +1,4 @@
-baseURL = "https://example.com"
+baseURL = "https://ondachart-alexey.github.io/freight-market/"
 title = "Dry Bulk & Freight Insights"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
@@ -9,33 +9,33 @@ defaultContentLanguageInSubdir = false
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     weight = 1
     title = "Dry Bulk & Freight Digest"
     [languages.en.params]
       description = "Dry bulk market analytics, freight rates, and chartering insights"
     [[languages.en.menu.main]]
       name = "Market Rates"
-      url = "/rates/"
+      url = "rates/"
       weight = 1
     [[languages.en.menu.main]]
       name = "Chartering"
-      url = "/chartering/"
+      url = "chartering/"
       weight = 2
 
   [languages.ru]
-    languageName = "Русский"
+    label = "Русский"
     weight = 2
     title = "Фрахт и Сухогрузы: Аналитика"
     [languages.ru.params]
       description = "Аналитика рынка сухогрузов, ставки фрахта и практика чартеринга"
     [[languages.ru.menu.main]]
       name = "Ставки"
-      url = "/ru/rates/"
+      url = "rates/"
       weight = 1
     [[languages.ru.menu.main]]
       name = "Фрахтование"
-      url = "/ru/chartering/"
+      url = "chartering/"
       weight = 2
 
 [params]
