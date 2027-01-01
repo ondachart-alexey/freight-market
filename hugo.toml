@@ -14,6 +14,9 @@ defaultContentLanguageInSubdir = false
     title = "Dry Bulk & Freight Digest"
     [languages.en.params]
       description = "Dry bulk market analytics, freight rates, and chartering insights"
+    [languages.en.params.homeInfoParams]
+      Title = "Dry Bulk Market Intelligence & Chartering Practice"
+      Content = "Weekly freight rate analytics, voyage economics, and practical charter-party insights for shipowners, charterers, and commodity traders."
     [[languages.en.menu.main]]
       name = "Market Rates"
       url = "rates/"
@@ -29,6 +32,9 @@ defaultContentLanguageInSubdir = false
     title = "Фрахт и Сухогрузы: Аналитика"
     [languages.ru.params]
       description = "Аналитика рынка сухогрузов, ставки фрахта и практика чартеринга"
+    [languages.ru.params.homeInfoParams]
+      Title = "Аналитика рынка сухогрузов и практика фрахтования"
+      Content = "Еженедельные обзоры ставок фрахта, экономика рейса и разбор условий чартер-партий для грузовладельцев, экспортёров и судовладельцев."
     [[languages.ru.menu.main]]
       name = "Ставки"
       url = "rates/"
@@ -44,3 +50,11 @@ defaultContentLanguageInSubdir = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   defaultTheme = "auto"
+
+[[params.socialIcons]]
+  name = "telegram"
+  url = "https://t.me"
+
+[[params.socialIcons]]
+  name = "linkedin"
+  url = "https://linkedin.com"
