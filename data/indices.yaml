@@ -1,0 +1,14 @@
+# Set asOf to the publication date (YYYY-MM-DD) when replacing the sample data.
+asOf: ""
+indices:
+  - code: BDI
+    value: 1845
+    change: 2.1
+  - code: BCI
+    value: 2910
+  - code: BPI
+    value: 1620
+  - code: BSI
+    value: 1280
+  - code: BHSI
+    value: 740
