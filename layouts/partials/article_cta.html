@@ -1,0 +1,29 @@
+{{- $ru := eq .Lang "ru" -}}
+{{- $digest := cond $ru "Подписаться на дайджест" "Subscribe to the digest" -}}
+{{- $quote := cond $ru "Запросить расчёт фрахта" "Request a freight quote" -}}
+{{- $subscribeText := cond $ru "Здравствуйте! Прошу подписать меня на еженедельный дайджест ставок фрахта.\n\nEmail для рассылки: " "Hello, please subscribe me to the weekly freight rate digest.\n\nEmail address: " -}}
+{{- $quoteText := cond $ru "Здравствуйте! Прошу рассчитать стоимость перевозки.\n\nГруз и объём: \nПорт погрузки: \nПорт выгрузки: \nДаты погрузки: " "Hello, please provide a freight quote.\n\nCargo and quantity: \nLoading port: \nDischarge port: \nLoading dates: " -}}
+<aside class="article-cta" aria-labelledby="cta-heading">
+  <h2 id="cta-heading">{{ cond $ru "Ставки фрахта для вашего бизнеса" "Freight rates for your business" }}</h2>
+  <p>{{ cond $ru "Получайте еженедельный обзор ставок или запросите расчёт для своего маршрута." "Get weekly rate updates or request a quote for your route." }}</p>
+  <div class="cta-actions">
+    <a class="market-button" data-draft="{{ $subscribeText }}" href="mailto:?subject={{ $digest }}&amp;body={{ $subscribeText }}">{{ $digest }}</a>
+    <a class="market-button secondary" data-draft="{{ $quoteText }}" href="mailto:?subject={{ $quote }}&amp;body={{ $quoteText }}">{{ $quote }}</a>
+  </div>
+</aside>
+<dialog id="mail-draft" aria-labelledby="draft-heading">
+  <form method="dialog">
+    <h2 id="draft-heading">{{ cond $ru "Черновик письма" "Email draft" }}</h2>
+    <p>{{ cond $ru "Укажите получателя в почтовой программе. Письмо отправится только после вашего подтверждения." "Add the recipient in your email app and send the message when ready." }}</p>
+    <label>{{ cond $ru "Тема" "Subject" }}
+      <input required maxlength="120">
+    </label>
+    <label>{{ cond $ru "Текст письма" "Message" }}
+      <textarea rows="7" maxlength="1000" required></textarea>
+    </label>
+    <div class="cta-actions">
+      <button class="market-button" type="submit">{{ cond $ru "Открыть почту" "Open email app" }}</button>
+      <button class="market-button secondary" type="button" data-close>{{ cond $ru "Закрыть" "Close" }}</button>
+    </div>
+  </form>
+</dialog>

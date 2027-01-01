@@ -1,0 +1,25 @@
+{{- partial "market_ticker.html" . -}}
+<script>
+  const ticker = document.querySelector(".market-ticker");
+  if (ticker) document.querySelector(".header").after(ticker);
+
+  const composer = document.getElementById("mail-draft");
+  if (composer && composer.showModal) {
+    const message = composer.querySelector("textarea");
+    const subject = composer.querySelector("input");
+    document.querySelectorAll("[data-draft]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        subject.value = link.textContent.trim();
+        message.value = link.dataset.draft;
+        composer.showModal();
+      });
+    });
+    composer.querySelector("[data-close]").addEventListener("click", () => composer.close());
+    composer.querySelector("form").addEventListener("submit", () => {
+      const body = message.value.replace(/\r?\n/g, "\r\n");
+      location.href = "mailto:?subject=" + encodeURIComponent(subject.value)
+        + "&body=" + encodeURIComponent(body);
+    });
+  }
+</script>

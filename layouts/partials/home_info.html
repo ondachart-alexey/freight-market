@@ -1,0 +1,19 @@
+{{- $ru := eq .Lang "ru" -}}
+{{- with site.Params.homeInfoParams }}
+<section class="home-info" aria-labelledby="home-title">
+  <div class="home-intro">
+    <h1 id="home-title">{{ .Title | markdownify }}</h1>
+    <div class="intro-copy">{{ $.RenderString (dict "display" "block") .Content }}</div>
+    <div class="intro-actions">
+      <a class="market-button" href="#latest">{{ cond $ru "Читать статьи" "Read latest articles" }} <span aria-hidden="true">↓</span></a>
+      {{ partial "social_icons.html" (dict "align" .AlignSocialIconsTo) }}
+    </div>
+  </div>
+</section>
+<div class="latest-heading">
+  <h2 id="latest">{{ cond $ru "Последние статьи" "Latest articles" }}</h2>
+  {{- with $.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" aria-label="{{ cond $ru "Лента RSS" "RSS feed" }}">RSS</a>
+  {{- end }}
+</div>
+{{- end }}

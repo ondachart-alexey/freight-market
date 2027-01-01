@@ -1,0 +1,31 @@
+{{- $ru := eq .Lang "ru" -}}
+{{- with hugo.Data.indices -}}
+  {{- with .indices -}}
+  <aside class="market-ticker" aria-label="{{ cond $ru "Рыночные индексы" "Market indices" }}">
+    <div class="ticker-inner">
+      <div class="ticker-heading">
+        <strong>{{ cond $ru "Индексы фрахта" "Freight indices" }}</strong>
+        {{- with hugo.Data.indices.asOf }}
+          <time datetime="{{ . }}">{{ time.Format ":date_medium" . }}</time>
+        {{- else }}
+          <span>{{ cond $ru "Пример данных" "Sample data" }}</span>
+        {{- end }}
+      </div>
+      <dl class="ticker-values">
+        {{- range . }}
+        <div>
+          <dt>{{ .code }}</dt>
+          <dd>
+            {{- lang.FormatNumber 0 .value -}}
+            {{- if isset . "change" }}
+              {{- $direction := cond (gt .change 0) "up" (cond (lt .change 0) "down" "flat") }}
+              <span class="change {{ $direction }}">{{ if gt .change 0 }}+{{ end }}{{ lang.FormatNumber 1 .change }}%</span>
+            {{- end }}
+          </dd>
+        </div>
+        {{- end }}
+      </dl>
+    </div>
+  </aside>
+  {{- end }}
+{{- end }}
