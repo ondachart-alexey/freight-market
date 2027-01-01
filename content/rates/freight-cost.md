@@ -2,6 +2,10 @@
 title: "Cheap Freight Can Be Costly. What Really Determines the Cost of Shipping by Sea?"
 date: 2027-01-01
 draft: false
+summary: "Two offers for 5,000 tonnes of grain differ by $2 per tonne. Three days on demurrage turn the cheaper quote into an $8,000 overrun."
+cover:
+  image: "images/grain-loading.webp"
+  alt: "Grain being loaded into the hold of a bulk carrier at a port terminal"
 ---
 
 *The figures below are illustrative.*
