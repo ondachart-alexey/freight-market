@@ -5,7 +5,7 @@ defaultContentLanguageInSubdir = false
 
 [module]
   [[module.imports]]
-    path = "https://github.com"
+    path = "github.com/adityatelange/hugo-PaperMod"
 
 [languages]
   [languages.en]
