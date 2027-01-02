@@ -1,29 +1,28 @@
 {{- $ru := eq .Lang "ru" -}}
-{{- $digest := cond $ru "Подписаться на дайджест" "Subscribe to the digest" -}}
-{{- $quote := cond $ru "Запросить расчёт фрахта" "Request a freight quote" -}}
-{{- $subscribeText := cond $ru "Здравствуйте! Прошу подписать меня на еженедельный дайджест ставок фрахта.\n\nEmail для рассылки: " "Hello, please subscribe me to the weekly freight rate digest.\n\nEmail address: " -}}
-{{- $quoteText := cond $ru "Здравствуйте! Прошу рассчитать стоимость перевозки.\n\nГруз и объём: \nПорт погрузки: \nПорт выгрузки: \nДаты погрузки: " "Hello, please provide a freight quote.\n\nCargo and quantity: \nLoading port: \nDischarge port: \nLoading dates: " -}}
 <aside class="article-cta" aria-labelledby="cta-heading">
-  <h2 id="cta-heading">{{ cond $ru "Ставки фрахта для вашего бизнеса" "Freight rates for your business" }}</h2>
-  <p>{{ cond $ru "Получайте еженедельный обзор ставок или запросите расчёт для своего маршрута." "Get weekly rate updates or request a quote for your route." }}</p>
-  <div class="cta-actions">
-    <a class="market-button" data-draft="{{ $subscribeText }}" href="mailto:?subject={{ $digest }}&amp;body={{ $subscribeText }}">{{ $digest }}</a>
-    <a class="market-button secondary" data-draft="{{ $quoteText }}" href="mailto:?subject={{ $quote }}&amp;body={{ $quoteText }}">{{ $quote }}</a>
-  </div>
-</aside>
-<dialog id="mail-draft" aria-labelledby="draft-heading">
-  <form method="dialog">
-    <h2 id="draft-heading">{{ cond $ru "Черновик письма" "Email draft" }}</h2>
-    <p>{{ cond $ru "Укажите получателя в почтовой программе. Письмо отправится только после вашего подтверждения." "Add the recipient in your email app and send the message when ready." }}</p>
-    <label>{{ cond $ru "Тема" "Subject" }}
-      <input required maxlength="120">
-    </label>
-    <label>{{ cond $ru "Текст письма" "Message" }}
-      <textarea rows="7" maxlength="1000" required></textarea>
-    </label>
-    <div class="cta-actions">
-      <button class="market-button" type="submit">{{ cond $ru "Открыть почту" "Open email app" }}</button>
-      <button class="market-button secondary" type="button" data-close>{{ cond $ru "Закрыть" "Close" }}</button>
-    </div>
+  <h2 id="cta-heading">{{ cond $ru "Еженедельный дайджест ставок и фрахтовый деск" "Weekly Dry Bulk Market Digest & Chartering Desk" }}</h2>
+  <p>{{ cond $ru "Получайте еженедельную сводку ставок по сухогрузам на почту или оставьте заявку на подбор тоннажа и аудит чартер-партии." "Get weekly Panamax/Supramax rate updates in your inbox, or request a freight quote / charter-party review." }}</p>
+  <form id="lead-form" method="post" action="https://functions.yandexcloud.net/d4edntm4umsi0g688j4s"
+        data-lang="{{ .Lang }}"
+        data-loading="{{ cond $ru "Отправляем заявку…" "Sending your request…" }}"
+        data-success="{{ cond $ru "Спасибо! Ваша заявка принята." "Thank you! Your request has been received." }}"
+        data-error="{{ cond $ru "Не удалось подтвердить отправку. Проверьте соединение и попробуйте ещё раз." "We couldn’t confirm your submission. Check your connection and try again." }}">
+    <fieldset disabled>
+      <label>Email <span aria-hidden="true">*</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>{{ cond $ru "Цель обращения" "Request type" }}
+        <select name="lead_type">
+          <option value="subscribe">{{ cond $ru "Подписка на обзор ставок" "Weekly Freight Digest" }}</option>
+          <option value="chartering">{{ cond $ru "Запрос ставки / Аудит чартера" "Freight Quote / Chartering Inquiry" }}</option>
+        </select>
+      </label>
+      <label class="lead-contact">{{ cond $ru "Контакт / Компания (Telegram, телефон или название компании)" "Contact / Company (Telegram, WhatsApp, or Company name)" }}
+        <input type="text" name="contact" placeholder="{{ cond $ru "Необязательно" "Optional" }}">
+      </label>
+      <button class="market-button" type="submit">{{ cond $ru "Отправить" "Send" }}</button>
+    </fieldset>
+    <div class="lead-status" role="status" aria-live="polite"></div>
+    <noscript>{{ cond $ru "Включите JavaScript, чтобы отправить заявку." "Enable JavaScript to submit your request." }}</noscript>
   </form>
-</dialog>
+</aside>
