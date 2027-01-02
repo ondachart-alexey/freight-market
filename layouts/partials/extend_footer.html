@@ -3,23 +3,48 @@
   const ticker = document.querySelector(".market-ticker");
   if (ticker) document.querySelector(".header").after(ticker);
 
-  const composer = document.getElementById("mail-draft");
-  if (composer && composer.showModal) {
-    const message = composer.querySelector("textarea");
-    const subject = composer.querySelector("input");
-    document.querySelectorAll("[data-draft]").forEach(link => {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        subject.value = link.textContent.trim();
-        message.value = link.dataset.draft;
-        composer.showModal();
-      });
+  {{- if .IsPage }}
+  const leadForm = document.getElementById("lead-form");
+  if (leadForm) {
+    const fields = leadForm.querySelector("fieldset");
+    const status = leadForm.querySelector(".lead-status");
+    const showStatus = state => {
+      status.dataset.state = state;
+      status.textContent = leadForm.dataset[state];
+    };
+
+    leadForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (fields.disabled) return;
+      const data = new FormData(leadForm);
+      fields.disabled = true;
+      showStatus("loading");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(leadForm.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: data.get("email").trim(),
+            contact: data.get("contact").trim(),
+            lead_type: data.get("lead_type"),
+            message: window.location.href,
+            lang: leadForm.dataset.lang
+          }),
+          signal: controller.signal
+        });
+        if (response.status !== 200) throw new Error("Unexpected response");
+        leadForm.reset();
+        showStatus("success");
+      } catch {
+        showStatus("error");
+      } finally {
+        clearTimeout(timeout);
+        fields.disabled = false;
+      }
     });
-    composer.querySelector("[data-close]").addEventListener("click", () => composer.close());
-    composer.querySelector("form").addEventListener("submit", () => {
-      const body = message.value.replace(/\r?\n/g, "\r\n");
-      location.href = "mailto:?subject=" + encodeURIComponent(subject.value)
-        + "&body=" + encodeURIComponent(body);
-    });
+    fields.disabled = false;
   }
+  {{- end }}
 </script>
